@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-125923-D1A0-KurkovBinomialIndexedColumns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb",
+      "source": {
+        "revision": "3890132697a62340fefc3ec13131abb5d025c8ab",
+        "path": "README.md",
+        "sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "Formula, binomial-indexed columns, line 7",
+        "prior_credit": "The edition states the proposed identity in its formula field and supplies the counterexample entry in the sample array. The standard unsigned Stirling recurrence gives the contrasting value."
+      },
+      "reading": {
+        "en": {
+          "statement": "For all natural $n,k$, does $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$ hold with unsigned Stirling numbers?",
+          "title": "Stirling numbers at binomial-indexed columns",
+          "value": "This checks the exact displayed equality with the source's indexing and initial data."
+        },
+        "zh": {
+          "statement": "对所有自然数 $n,k$，是否成立 $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$，其中右边为无符号第一类斯特林数？",
+          "title": "二项式指标列的斯特林数公式",
+          "value": "核验原文中的等式，保留源条目的指标与初始条件。"
+        }
+      }
+    }
+  }
 }
