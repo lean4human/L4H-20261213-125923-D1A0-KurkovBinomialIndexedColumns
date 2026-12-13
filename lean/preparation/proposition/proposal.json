@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(n, binomial(k,2)) = |Stirling1(n+k, k)|.",
+      "id": "source-formula",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A, isKurkovArray A) ∧ ∀ A, isKurkovArray A → ∀ n k : ℕ,\n    A n (Nat.choose k 2) = Nat.stirlingFirst (n + k) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3890132697a62340fefc3ec13131abb5d025c8ab",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks whether the array entry in a binomial-indexed column equals the corresponding unsigned Stirling number for every natural row and column index.",
+      "credit": "The formula and the small array entry are both in the cited edition. The unsigned Stirling recurrence supplies the other side of the explicit comparison.",
+      "motivation": "This checks the exact displayed equality with the source's indexing and initial data.",
+      "statement": "For all natural $n,k$, does $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$ hold with unsigned Stirling numbers?",
+      "title": "Stirling numbers at binomial-indexed columns"
+    },
+    "zh": {
+      "contribution": "形式化原文中的等式及其适用范围。",
+      "credit": "所引版本给出此公式及反例所用的数组值。另一侧数值由无符号第一类斯特林数的递推式给出。",
+      "motivation": "核验原文中的等式，保留源条目的指标与初始条件。",
+      "statement": "对所有自然数 $n,k$，是否成立 $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$，其中右边为无符号第一类斯特林数？",
+      "title": "二项式指标列的斯特林数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-125923-D1A0-KurkovBinomialIndexedColumns",
+  "review_scope": {
+    "boundary_cases": "The formula has natural inputs including zero. At row one and index two, compare the row one column one entry in the example array with the number of two-cycle permutations on three elements.",
+    "correspondence": {
+      "conclusion": "For all natural $n,k$, does $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$ hold with unsigned Stirling numbers?",
+      "correspondence": "The closed Lean proposition states the same equality.",
+      "definitions": "Binomial column indices use Nat.choose. Stirling numbers use Mathlib's unsigned convention.",
+      "hypotheses": "Use the natural-valued array with initial row one, initial column zero at positive rows, and the recurrence in the edition's heading. The positive column's block index is the least integer whose triangular number is at least that column.",
+      "reviewer": "site-review-9wAHOdMrVd1Bvo4UsGefj4u9jVVxn3b5PNhbiqvNZzg",
+      "scope": "Formula, binomial-indexed columns, line 7",
+      "source_statement": "A(n, binomial(k,2)) = |Stirling1(n+k, k)|."
+    },
+    "dependencies": "The source array recurrence and the pinned Mathlib factorial and Stirling definitions.",
+    "domains": "Natural row and column indices with rational arithmetic for harmonic sums.",
+    "nonvacuity": "The row and column recursion decreases lexicographically with the prescribed initial values.",
+    "preparer": "site-publication-3890132697a62340fefc3ec13131abb5d025c8ab",
+    "reviewer": "site-review-9wAHOdMrVd1Bvo4UsGefj4u9jVVxn3b5PNhbiqvNZzg",
+    "source_sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
+    "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "Formula, binomial-indexed columns, line 7",
+    "path": "README.md",
+    "prior_credit": "The edition states the proposed identity in its formula field and supplies the counterexample entry in the sample array. The standard unsigned Stirling recurrence gives the contrasting value.",
+    "revision": "3890132697a62340fefc3ec13131abb5d025c8ab",
+    "sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112"
+  },
+  "source_digest": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
+  "sources": {
+    "README.md": {
+      "sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef arrayBlock (q : ℕ) : ℕ := (Nat.sqrt (8 * q) + 1) / 2\n\ndef isKurkovArray (A : ℕ → ℕ → ℕ) : Prop :=\n  (∀ k, A 0 k = 1) ∧ (∀ n, 0 < n → A n 0 = 0) ∧\n    ∀ n k, 0 < n → 0 < k →\n      A n k = A n (k - arrayBlock k) + (n + arrayBlock k - 1) * A (n - 1) k\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, isKurkovArray A) ∧ ∀ A, isKurkovArray A → ∀ n k : ℕ,\n    A n (Nat.choose k 2) = Nat.stirlingFirst (n + k) k\n",
+    "state": "preparing",
+    "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb"
+  },
+  "target_id": "proposition"
+}

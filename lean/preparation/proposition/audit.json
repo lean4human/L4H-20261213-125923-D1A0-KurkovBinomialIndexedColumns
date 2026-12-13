@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At row one with second parameter two the row entry one differs from the unsigned count three as the new reference indicates.",
+      "clause": "source-formula",
+      "conclusion": "The array column is the second binomial coefficient and the cycle count uses the sum of the two input indices.",
+      "definitions": "Integer square root of eight times the column followed by adding one and halving computes the least triangular bound.",
+      "dependencies": "The integer square root definition matches the supplied program and the unsigned convention agrees with Mathlib cycle counting.",
+      "hypotheses": "The first row is one, positive rows start at zero and the recursion uses only strictly positive row and column.",
+      "nonvacuity": "Recursion decreases the row or decreases the column at the same row, providing an array by lexicographic recursion.",
+      "quantifiers": "Both indices are arbitrary natural numbers after fixing any array satisfying the heading. Its existence is explicit.",
+      "scope_and_credit": "The counterexample uses the printed array at line twenty eight and the standard three transpositions. It addresses exactly the displayed indexing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec88393322ef9eddc3cd41f8e5d7bb8fd5eb29a9038947536f5a17ab1e62db93",
+  "repository": "lean4human/L4H-20261213-125923-D1A0-KurkovBinomialIndexedColumns",
+  "reviewer_operation": "site-review-9wAHOdMrVd1Bvo4UsGefj4u9jVVxn3b5PNhbiqvNZzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This captures the full claim at line seven, using the initial row, positive part of the first column and all positive recurrence instances from the heading. The shifted column is intentionally left as printed.",
+  "source_digest": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
+  "target_id": "proposition"
+}
