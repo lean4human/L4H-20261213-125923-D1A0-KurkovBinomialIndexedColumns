@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb",
-      "source": {
-        "revision": "3890132697a62340fefc3ec13131abb5d025c8ab",
-        "path": "README.md",
-        "sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
-        "authors": [
-          "Mikhail Kurkov"
-        ],
-        "locator": "Formula, binomial-indexed columns, line 7",
-        "prior_credit": "The edition states the proposed identity in its formula field and supplies the counterexample entry in the sample array. The standard unsigned Stirling recurrence gives the contrasting value."
-      },
       "reading": {
         "en": {
           "statement": "For all natural $n,k$, does $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$ hold with unsigned Stirling numbers?",
@@ -35,7 +23,43 @@
           "title": "二项式指标列的斯特林数公式",
           "value": "核验原文中的等式，保留源条目的指标与初始条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The formula has natural inputs including zero. At row one and index two, compare the row one column one entry in the example array with the number of two-cycle permutations on three elements.",
+        "correspondence": {
+          "conclusion": "For all natural $n,k$, does $A(n,\\binom{k}{2})=\\left|s(n+k,k)\\right|$ hold with unsigned Stirling numbers?",
+          "correspondence": "The closed Lean proposition states the same equality.",
+          "definitions": "Binomial column indices use Nat.choose. Stirling numbers use Mathlib's unsigned convention.",
+          "hypotheses": "Use the natural-valued array with initial row one, initial column zero at positive rows, and the recurrence in the edition's heading. The positive column's block index is the least integer whose triangular number is at least that column.",
+          "reviewer": "site-review-9wAHOdMrVd1Bvo4UsGefj4u9jVVxn3b5PNhbiqvNZzg",
+          "scope": "Formula, binomial-indexed columns, line 7",
+          "source_statement": "A(n, binomial(k,2)) = |Stirling1(n+k, k)|."
+        },
+        "dependencies": "The source array recurrence and the pinned Mathlib factorial and Stirling definitions.",
+        "domains": "Natural row and column indices with rational arithmetic for harmonic sums.",
+        "evidence": {
+          "audit_sha256": "d6478158655f97efeb73866e6cfad96bad2ed36c1d9f4e13d682518109ec6dbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec88393322ef9eddc3cd41f8e5d7bb8fd5eb29a9038947536f5a17ab1e62db93"
+        },
+        "nonvacuity": "The row and column recursion decreases lexicographically with the prescribed initial values.",
+        "preparer": "site-publication-3890132697a62340fefc3ec13131abb5d025c8ab",
+        "reviewer": "site-review-9wAHOdMrVd1Bvo4UsGefj4u9jVVxn3b5PNhbiqvNZzg",
+        "source_sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112",
+        "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb"
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "Formula, binomial-indexed columns, line 7",
+        "path": "README.md",
+        "prior_credit": "The edition states the proposed identity in its formula field and supplies the counterexample entry in the sample array. The standard unsigned Stirling recurrence gives the contrasting value.",
+        "revision": "3890132697a62340fefc3ec13131abb5d025c8ab",
+        "sha256": "5dbe7e8255f821ecb0c95dd7b417dfa8a4c2b9c18111778c5ef23587d4c3d112"
+      },
+      "state": "ready",
+      "target_digest": "93206aa8e619a4509d0c5329a3064c20aefdc9d1da89fee2bc3d93ade26494bb"
     }
   }
 }
